@@ -32,7 +32,6 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
     }
   };
 
-  // Fix: Removed explicit Variants type which was causing a missing export error
   const itemVariants = {
     hidden: { y: 30, opacity: 0, filter: "blur(5px)" },
     visible: {
@@ -46,15 +45,12 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
     }
   };
 
-  // Google Drive Image ID for Groom (Mahfud)
   const groomImageId = "1yy19fZUoFYiMimtfCzbkuS62vuBqbWio";
   const groomImageUrl = `https://drive.google.com/thumbnail?id=${groomImageId}&sz=w1000`;
 
-  // Google Drive Image ID for Bride (Elah)
   const brideImageId = "1SK8iwH5y4zopkvUueslrLpcpDU-7_Dnc";
   const brideImageUrl = `https://drive.google.com/thumbnail?id=${brideImageId}&sz=w1000`;
 
-  // Fix: Using any casting for motion components to resolve type mismatch errors in the environment
   const MMain = motion.main as any;
   const MDiv = motion.div as any;
   const MImg = motion.img as any;
@@ -69,20 +65,18 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
       transition={{ duration: 1.5, ease: [0.43, 0.13, 0.23, 0.96] }}
       className="relative w-full overflow-hidden"
     >
-      {/* Scroll Progress Bar */}
       <MDiv
         className="fixed top-0 left-0 right-0 h-1 bg-[#d4af37] origin-left z-[100]"
         style={{ scaleX } as any}
       />
 
-      {/* Decorative Elements */}
       <div className="fixed inset-0 pointer-events-none z-10 overflow-hidden">
         <MImg 
           initial={{ opacity: 0, rotate: -45 }}
           animate={{ opacity: 0.08, rotate: 0 }}
           transition={{ delay: 1, duration: 1.5 }}
           src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=400" 
-          className="absolute -top-10 -left-10 w-64 md:w-80 animate-slow-float rounded-full mix-blend-multiply"
+          className="absolute -top-10 -left-10 w-48 md:w-80 animate-slow-float rounded-full mix-blend-multiply"
           alt=""
         />
         <MImg 
@@ -90,15 +84,14 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
           animate={{ opacity: 0.08, rotate: 0 }}
           transition={{ delay: 1.2, duration: 1.5 }}
           src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=400" 
-          className="absolute -bottom-10 -right-10 w-64 md:w-80 rotate-180 animate-slow-float-delayed rounded-full mix-blend-multiply"
+          className="absolute -bottom-10 -right-10 w-48 md:w-80 rotate-180 animate-slow-float-delayed rounded-full mix-blend-multiply"
           alt=""
         />
       </div>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center p-6 text-center overflow-hidden bg-[#faf9f6]">
+      <section className="relative min-h-[90vh] md:min-h-screen flex flex-col items-center justify-center p-4 md:p-6 text-center overflow-hidden bg-[#faf9f6]">
         <MDiv 
-          className="absolute inset-0 z-0 opacity-[0.15]"
+          className="absolute inset-0 z-0 opacity-[0.12]"
           style={{ y: yHero } as any}
         >
           <img 
@@ -113,54 +106,53 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="z-10 space-y-8"
+          className="z-10 space-y-6 md:space-y-8 max-w-2xl mx-auto"
         >
-          <MP variants={itemVariants} className="font-cinzel text-xs tracking-[0.5em] text-[#d4af37] font-bold">
+          <MP variants={itemVariants} className="font-cinzel text-[9px] md:text-xs tracking-[0.4em] md:tracking-[0.5em] text-[#d4af37] font-bold">
             OM SWASTIASTU / ASSALAMU'ALAIKUM
           </MP>
           
-          <MP variants={itemVariants} className="font-playfair text-lg md:text-xl max-w-xl mx-auto leading-relaxed italic px-4 text-gray-600">
+          <MP variants={itemVariants} className="font-playfair text-base md:text-xl max-w-xl mx-auto leading-relaxed italic px-4 text-gray-600">
             "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."
           </MP>
           
-          <MDiv variants={itemVariants} className="w-20 h-px bg-[#d4af37] mx-auto"></MDiv>
+          <MDiv variants={itemVariants} className="w-16 md:w-20 h-px bg-[#d4af37] mx-auto"></MDiv>
           
-          <MH2 variants={itemVariants} className="font-cinzel text-sm tracking-[0.3em] uppercase text-gray-400">
+          <MH2 variants={itemVariants} className="font-cinzel text-[10px] md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-gray-400">
             The Wedding Celebration of
           </MH2>
           
-          <MH1 variants={itemVariants} className="font-vibes text-7xl md:text-9xl text-[#d4af37] py-2">
+          <MH1 variants={itemVariants} className="font-vibes text-6xl md:text-9xl text-[#d4af37] py-2 leading-tight">
             Mahfud & Elah
           </MH1>
           
-          <MP variants={itemVariants} className="font-montserrat text-sm tracking-[0.3em] font-medium opacity-80 uppercase">
+          <MP variants={itemVariants} className="font-montserrat text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] font-medium opacity-80 uppercase">
             Minggu, 01 Februari 2026
           </MP>
           
-          <MDiv variants={itemVariants} className="pt-6">
+          <MDiv variants={itemVariants} className="pt-4 md:pt-6 px-2">
             <Countdown targetDate="2026-02-01T09:00:00" />
           </MDiv>
         </MDiv>
       </section>
 
-      {/* Profile Section */}
-      <section id="profile" className="py-24 bg-white border-y border-gray-50">
-        <div className="container mx-auto px-4 max-w-4xl">
+      <section id="profile" className="py-16 md:py-24 bg-white border-y border-gray-50">
+        <div className="container mx-auto px-4 max-w-5xl">
           <MDiv
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 1 }}
-            className="text-center mb-20"
+            className="text-center mb-12 md:mb-20"
           >
-            <h2 className="font-vibes text-6xl text-[#d4af37] mb-6">Mempelai</h2>
-            <div className="w-12 h-0.5 bg-[#d4af37]/30 mx-auto mb-6"></div>
-            <p className="font-playfair text-gray-500 italic text-lg">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.</p>
+            <h2 className="font-vibes text-5xl md:text-6xl text-[#d4af37] mb-4 md:mb-6">Mempelai</h2>
+            <div className="w-12 h-0.5 bg-[#d4af37]/30 mx-auto mb-4 md:mb-6"></div>
+            <p className="font-playfair text-gray-500 italic text-base md:text-lg px-4">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.</p>
           </MDiv>
 
-          <div className="grid md:grid-cols-2 gap-20 md:gap-8 items-center relative">
+          <div className="grid md:grid-cols-2 gap-16 md:gap-12 items-center relative">
             <ProfileCard 
-              name="Mahfud yanto (Apud) Putra"
+              name="Mahfud yanto (Apud)"
               parents="Putra ke-3 dari Bapak Suryati & Ibu Kasnah"
               image={groomImageUrl}
               side="left"
@@ -173,8 +165,8 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
               transition={{ delay: 0.4, duration: 1.2, type: "spring" }}
               className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
             >
-              <div className="bg-[#faf9f6] p-4 rounded-full border border-[#d4af37]/20 shadow-xl">
-                <span className="font-vibes text-6xl text-[#d4af37]">&</span>
+              <div className="bg-[#faf9f6] p-3 rounded-full border border-[#d4af37]/20 shadow-xl">
+                <span className="font-vibes text-5xl text-[#d4af37]">&</span>
               </div>
             </MDiv>
 
@@ -192,8 +184,7 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
       <GiftSection />
       <WishWall guestName={guestName} />
 
-      {/* Footer */}
-      <footer className="py-24 bg-[#faf9f6] text-center relative overflow-hidden">
+      <footer className="py-16 md:py-24 bg-[#faf9f6] text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
           <div className="w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]"></div>
         </div>
@@ -203,16 +194,16 @@ const InvitationContent: React.FC<Props> = ({ guestName }) => {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            className="space-y-8"
+            className="space-y-6 md:space-y-8"
           >
-            <p className="font-playfair text-xl italic text-gray-500 max-w-md mx-auto leading-relaxed">
+            <p className="font-playfair text-lg md:text-xl italic text-gray-500 max-w-md mx-auto leading-relaxed px-4">
               Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
             </p>
-            <div className="space-y-2">
-              <h3 className="font-playfair text-lg text-gray-400 uppercase tracking-widest">Kami yang berbahagia,</h3>
-              <h2 className="font-vibes text-6xl text-[#d4af37]">Mahfud & Elah</h2>
+            <div className="space-y-1 md:space-y-2">
+              <h3 className="font-playfair text-base md:text-lg text-gray-400 uppercase tracking-[0.2em] md:tracking-widest">Kami yang berbahagia,</h3>
+              <h2 className="font-vibes text-5xl md:text-6xl text-[#d4af37]">Mahfud & Elah</h2>
             </div>
-            <p className="font-montserrat text-[10px] tracking-[0.4em] uppercase opacity-40 mt-16">
+            <p className="font-montserrat text-[9px] md:text-[10px] tracking-[0.3em] md:tracking-[0.4em] uppercase opacity-40 mt-12 md:mt-16">
               Zall Digital Invitation &copy; 2026
             </p>
           </MDiv>
