@@ -7,9 +7,10 @@ interface Props {
   parents: string;
   image: string;
   side: 'left' | 'right';
+  theme: 'light' | 'dark';
 }
 
-const ProfileCard: React.FC<Props> = ({ name, parents, image, side }) => {
+const ProfileCard: React.FC<Props> = ({ name, parents, image, side, theme }) => {
   const [imgError, setImgError] = useState(false);
 
   const MDiv = motion.div as any;
@@ -17,53 +18,48 @@ const ProfileCard: React.FC<Props> = ({ name, parents, image, side }) => {
 
   return (
     <MDiv
-      initial={{ y: 50, opacity: 0 }}
+      initial={{ y: 20, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col items-center space-y-6 md:space-y-8 w-full"
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="flex flex-col items-center space-y-8 w-full gpu"
     >
       <div className="relative">
-        {/* Elegant Frame */}
         <MDiv 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute -inset-3 md:-inset-4 border border-[#d4af37]/25 rounded-full"
+          className="absolute -inset-4 md:-inset-6 border border-[#d4af37]/20 rounded-full animate-gold-rotate gpu"
         ></MDiv>
         
-        <div className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-[6px] md:border-[8px] border-white shadow-2xl z-10 relative bg-gray-50 flex items-center justify-center">
+        <div className={`w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full overflow-hidden border-[8px] md:border-[12px] shadow-2xl z-10 relative transition-colors duration-500 ${theme === 'dark' ? 'bg-[#262626] border-[#1e1e1e]' : 'bg-[#faf9f6] border-white'}`}>
           {imgError ? (
-            <div className="text-center p-4">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-[#d4af37]/30 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
+            <div className="flex items-center justify-center w-full h-full">
+              <span className="font-vibes text-4xl text-[#d4af37]/20">{name[0]}</span>
             </div>
           ) : (
             <MImg 
               whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.6 }}
               src={image} 
               alt={name} 
+              loading="lazy"
+              decoding="async"
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover grayscale-[10%] hover:grayscale-0 transition-all duration-700" 
+              className="w-full h-full object-cover transition-transform duration-700 ease-out" 
             />
           )}
         </div>
 
-        {/* Decoration badge */}
-        <div className={`absolute bottom-2 ${side === 'left' ? '-right-1 md:-right-2' : '-left-1 md:-left-2'} z-20 bg-white px-3 md:px-4 py-1 rounded-full shadow-md border border-[#d4af37]/20`}>
-          <p className="font-cinzel text-[8px] md:text-[10px] tracking-widest text-[#d4af37] font-bold">
-            {side === 'left' ? 'Groom' : 'Bride'}
+        <div className={`absolute bottom-4 ${side === 'left' ? '-right-2' : '-left-2'} z-20 glass-card px-4 py-1.5 rounded-full shadow-lg transition-colors duration-500 ${theme === 'dark' ? 'bg-[#1e1e1e]/90 border-[#d4af37]/40' : 'bg-white/80 border-[#d4af37]/10'}`}>
+          <p className="font-cinzel text-[10px] tracking-[0.2em] text-[#d4af37] font-bold">
+            {side === 'left' ? 'MEMPELAI PRIA' : 'MEMPELAI WANITA'}
           </p>
         </div>
       </div>
 
-      <div className="text-center space-y-2 md:space-y-3 px-4 max-w-xs md:max-w-sm">
-        <h3 className="font-playfair text-2xl md:text-3xl font-bold text-gray-800 tracking-tight leading-tight">
+      <div className="text-center space-y-3 px-4 max-w-sm">
+        <h3 className={`font-playfair text-3xl md:text-4xl font-bold tracking-tight leading-tight transition-colors duration-500 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>
           {name}
         </h3>
-        <div className="w-8 h-px bg-[#d4af37]/40 mx-auto"></div>
-        <p className="font-montserrat text-[10px] md:text-[11px] text-gray-400 leading-relaxed px-2 uppercase tracking-[0.1em]">
+        <div className="w-12 h-px bg-[#d4af37]/40 mx-auto"></div>
+        <p className={`font-montserrat text-xs md:text-sm leading-relaxed font-medium uppercase tracking-wider transition-colors duration-500 ${theme === 'dark' ? 'text-gray-500' : 'text-gray-500'}`}>
           {parents}
         </p>
       </div>

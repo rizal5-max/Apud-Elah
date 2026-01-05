@@ -2,14 +2,18 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-const EventSection: React.FC = () => {
+interface Props {
+  theme: 'light' | 'dark';
+}
+
+const EventSection: React.FC<Props> = ({ theme }) => {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   });
 
-  const yBackground = useTransform(scrollYProgress, [0, 1], [-50, 50]);
+  const yBackground = useTransform(scrollYProgress, [0, 1], [-20, 20]);
 
   const mapUrl = "https://maps.app.goo.gl/iCsM76F7SaU4K9MZ9";
 
@@ -40,71 +44,60 @@ const EventSection: React.FC = () => {
     }
   ];
 
-  // Fix: Using any casting for motion components and styles to resolve type mismatch errors
   const MDiv = motion.div as any;
   const MA = motion.a as any;
 
   return (
-    <section ref={containerRef} className="py-24 bg-[#fdfbf7] relative overflow-hidden">
-      {/* Parallax Background Image */}
+    <section ref={containerRef} className={`py-24 relative overflow-hidden gpu-accel transition-colors duration-500 ${theme === 'dark' ? 'bg-[#121212]' : 'bg-[#fdfbf7]'}`}>
       <MDiv 
         className="absolute inset-0 z-0 flex items-center justify-center opacity-[0.05]"
         style={{ y: yBackground } as any}
       >
         <img 
           src="https://images.unsplash.com/photo-1519225495810-7512332150fe?auto=format&fit=crop&q=80&w=1200" 
-          className="w-full h-full object-cover scale-125"
+          className="w-full h-full object-cover scale-110"
           alt=""
+          loading="lazy"
         />
       </MDiv>
 
-      {/* Texture Background Overlay */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-0">
-        <svg width="100%" height="100%">
-          <pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M0 40 L40 0 M-10 10 L10 -10 M30 50 L50 30" stroke="currentColor" strokeWidth="1" fill="none" />
-          </pattern>
-          <rect width="100%" height="100%" fill="url(#pattern)" />
-        </svg>
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
         <MDiv
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 1.2 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1 }}
           className="text-center mb-16"
         >
           <h2 className="font-vibes text-5xl text-[#d4af37] mb-4">Acara</h2>
-          <p className="font-playfair text-gray-500 italic max-w-lg mx-auto">Insya Allah, acara akan diselenggarakan pada:</p>
+          <p className={`font-playfair italic max-w-lg mx-auto transition-colors duration-500 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>Insya Allah, acara akan diselenggarakan pada:</p>
         </MDiv>
 
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {events.map((event, index) => (
             <MDiv
               key={index}
-              initial={{ opacity: 0, y: 80 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: index * 0.3, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white/80 backdrop-blur-md p-10 rounded-3xl shadow-xl border border-[#d4af37]/10 flex flex-col items-center text-center space-y-4 hover:shadow-2xl transition-shadow group"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
+              className={`p-10 rounded-3xl shadow-xl border flex flex-col items-center text-center space-y-4 hover:shadow-2xl transition-all group gpu-accel ${theme === 'dark' ? 'bg-[#1e1e1e] border-[#d4af37]/20 shadow-black/40' : 'bg-white/90 border-[#d4af37]/10'}`}
             >
               <MDiv 
-                whileHover={{ rotate: 15 }}
-                className="p-5 bg-[#fdfbf7] rounded-full group-hover:scale-110 transition-transform duration-500"
+                whileHover={{ rotate: 10 }}
+                className={`p-5 rounded-full transition-all duration-300 ${theme === 'dark' ? 'bg-[#262626]' : 'bg-[#fdfbf7]'}`}
               >
                 {event.icon}
               </MDiv>
               <h3 className="font-playfair text-3xl font-bold text-[#d4af37] pt-2">{event.title}</h3>
               <div className="w-10 h-px bg-[#d4af37]/30"></div>
               <div className="space-y-1">
-                <p className="font-montserrat font-bold text-gray-700">{event.date}</p>
-                <p className="font-montserrat text-sm text-gray-500">{event.time}</p>
+                <p className={`font-montserrat font-bold transition-colors duration-500 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>{event.date}</p>
+                <p className={`font-montserrat text-sm transition-colors duration-500 ${theme === 'dark' ? 'text-gray-500' : 'text-gray-500'}`}>{event.time}</p>
               </div>
               <div className="space-y-1 pt-2">
-                <p className="font-playfair font-bold text-gray-800">{event.location}</p>
-                <p className="font-montserrat text-xs text-gray-500 leading-relaxed px-4">{event.address}</p>
+                <p className={`font-playfair font-bold transition-colors duration-500 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-800'}`}>{event.location}</p>
+                <p className={`font-montserrat text-xs leading-relaxed px-4 transition-colors duration-500 ${theme === 'dark' ? 'text-gray-500' : 'text-gray-500'}`}>{event.address}</p>
               </div>
 
               <MA
@@ -113,7 +106,7 @@ const EventSection: React.FC = () => {
                 href={mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 px-6 py-2 border-2 border-[#d4af37] text-[#d4af37] rounded-full font-montserrat text-xs uppercase tracking-widest hover:bg-[#d4af37] hover:text-white transition-all flex items-center gap-2"
+                className={`mt-6 px-6 py-2 border-2 rounded-full font-montserrat text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${theme === 'dark' ? 'border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37] hover:text-[#121212]' : 'border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37] hover:text-white'}`}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />

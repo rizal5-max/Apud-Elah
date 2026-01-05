@@ -6,9 +6,10 @@ import { generateWeddingWish } from '../services/geminiService';
 
 interface Props {
   guestName: string;
+  theme: 'light' | 'dark';
 }
 
-const WishWall: React.FC<Props> = ({ guestName }) => {
+const WishWall: React.FC<Props> = ({ guestName, theme }) => {
   const [wishes, setWishes] = useState<Wish[]>([
     { id: '1', name: 'Zall Digital', message: 'Selamat Menempuh Hidup Baru Mahfud & Elah! Semoga sakinah mawaddah warahmah.', date: '01/02/2026' }
   ]);
@@ -39,17 +40,11 @@ const WishWall: React.FC<Props> = ({ guestName }) => {
     setIsGenerating(false);
   };
 
-  // Fix: Using any casting for motion components to resolve type mismatch errors
   const MDiv = motion.div as any;
   const MButton = motion.button as any;
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
-      {/* Background patterns */}
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
-        <div className="w-full h-full bg-[url('https://www.transparenttextures.com/patterns/fancy-pants.png')]"></div>
-      </div>
-
+    <section className={`py-24 relative overflow-hidden transition-colors duration-500 ${theme === 'dark' ? 'bg-[#121212]' : 'bg-white'}`}>
       <div className="container mx-auto px-4 max-w-2xl relative z-10">
         <MDiv
           initial={{ opacity: 0, y: 20 }}
@@ -58,16 +53,15 @@ const WishWall: React.FC<Props> = ({ guestName }) => {
           className="text-center mb-16"
         >
           <h2 className="font-vibes text-5xl text-[#d4af37] mb-2">Ucapan & Doa</h2>
-          <p className="font-playfair text-gray-500 italic tracking-wide">Tinggalkan pesan cinta untuk kedua mempelai</p>
+          <p className={`font-playfair italic tracking-wide transition-colors duration-500 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>Tinggalkan pesan cinta untuk kedua mempelai</p>
           <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mt-6"></div>
         </MDiv>
 
-        {/* Form area with glass effect */}
         <MDiv 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="glass p-8 rounded-3xl shadow-xl mb-12"
+          className={`p-8 rounded-3xl shadow-xl mb-12 border transition-colors duration-500 ${theme === 'dark' ? 'bg-[#1e1e1e] border-[#d4af37]/20 shadow-black/40' : 'bg-white/80 glass'}`}
         >
           <form onSubmit={handleAddWish} className="space-y-5">
             <div>
@@ -75,7 +69,7 @@ const WishWall: React.FC<Props> = ({ guestName }) => {
                 type="text" 
                 value={name} 
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-white/50 border border-gray-100 p-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#d4af37] transition-all font-montserrat text-sm"
+                className={`w-full border p-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#d4af37] transition-all font-montserrat text-sm ${theme === 'dark' ? 'bg-[#262626] border-gray-700 text-white' : 'bg-white/50 border-gray-100'}`}
                 placeholder="Nama Anda"
               />
             </div>
@@ -84,7 +78,7 @@ const WishWall: React.FC<Props> = ({ guestName }) => {
                 rows={3}
                 value={message} 
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full bg-white/50 border border-gray-100 p-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#d4af37] transition-all font-montserrat text-sm resize-none"
+                className={`w-full border p-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#d4af37] transition-all font-montserrat text-sm resize-none ${theme === 'dark' ? 'bg-[#262626] border-gray-700 text-white' : 'bg-white/50 border-gray-100'}`}
                 placeholder="Tulis ucapan..."
               />
               <button
@@ -117,7 +111,6 @@ const WishWall: React.FC<Props> = ({ guestName }) => {
           </form>
         </MDiv>
 
-        {/* Feed area */}
         <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
           <AnimatePresence initial={false}>
             {wishes.map((wish) => (
@@ -125,13 +118,13 @@ const WishWall: React.FC<Props> = ({ guestName }) => {
                 key={wish.id}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="bg-white p-5 rounded-2xl border border-gray-50 shadow-sm hover:border-[#d4af37]/20 transition-all group"
+                className={`p-5 rounded-2xl border shadow-sm hover:border-[#d4af37]/40 transition-all group ${theme === 'dark' ? 'bg-[#1e1e1e] border-gray-800' : 'bg-white border-gray-50'}`}
               >
                 <div className="flex justify-between items-start mb-2">
-                  <h4 className="font-playfair font-bold text-gray-700 text-sm group-hover:text-[#d4af37] transition-colors">{wish.name}</h4>
-                  <span className="text-[9px] text-gray-300 font-montserrat uppercase tracking-tighter">{wish.date}</span>
+                  <h4 className={`font-playfair font-bold text-sm transition-colors duration-500 group-hover:text-[#d4af37] ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>{wish.name}</h4>
+                  <span className={`text-[9px] font-montserrat uppercase tracking-tighter transition-colors duration-500 ${theme === 'dark' ? 'text-gray-600' : 'text-gray-300'}`}>{wish.date}</span>
                 </div>
-                <p className="font-montserrat text-xs text-gray-500 leading-relaxed">
+                <p className={`font-montserrat text-xs leading-relaxed transition-colors duration-500 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
                   {wish.message}
                 </p>
               </MDiv>
